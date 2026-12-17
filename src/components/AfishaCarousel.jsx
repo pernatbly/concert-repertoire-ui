@@ -1,5 +1,6 @@
 // src/components/AfishaCarousel.jsx
 import { useState } from 'react';
+import TrackList from './TrackList.jsx';
 import './AfishaCarousel.css';
 
 export function AfishaCarousel({ days, currentIndex, onChange }) {
