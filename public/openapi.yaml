@@ -1,0 +1,68 @@
+openapi: 3.0.3
+info:
+  title: Concert Repertoire API
+  version: 1.0.0
+  description: API для управления концертным репертуаром (ЛР6)
+paths:
+  /api/afisha:
+    get:
+      summary: Получить афишу на неделю
+      responses:
+        '200':
+          description: Список дней с трек-листами
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AfishaDay'
+    post:
+      summary: Создать или обновить афишу (только администратор)
+      responses:
+        '201':
+          description: Создано
+  /api/afisha/{id}:
+    get:
+      summary: Получить афишу по идентификатору дня
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: День с трек-листом
+  /api/auth/login:
+    post:
+      summary: Вход пользователя (admin или client)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  type: string
+                  enum: [admin, client]
+      responses:
+        '200':
+          description: Успешный вход
+components:
+  schemas:
+    AfishaDay:
+      type: object
+      properties:
+        id:
+          type: string
+        date:
+          type: string
+        time:
+          type: string
+        ageLimit:
+          type: string
+        tracks:
+          type: array
+          items:
+            type: string
