@@ -9,7 +9,7 @@ export default function Layout() {
   return (
     <div className="layout">
       <header className="topbar">
-        <Link to="/" className="brand">🎸 Концертный репертуар</Link>
+        <Link to="/" className="brand">Крутая Афиша</Link>
         <nav className="nav">
           <Link to="/">Главная</Link>
           <Link to="/profile">Личный кабинет</Link>
