@@ -6,7 +6,11 @@ export function AfishaCarousel({ days, currentIndex, onChange, groupInfo }) {
   const current = days[currentIndex];
   const next = days[currentIndex + 1];
 
-  const logo = groupInfo?.logo;
+  // Логотип: сначала индивидуальный для дня, потом общий из настроек группы
+  const logo = current?.logo || groupInfo?.logo;
+
+  const photoLeft = current?.photoLeft || groupInfo?.photoLeft;
+  const photoRight = current?.photoRight || groupInfo?.photoRight;
 
   return (
     <div className="carousel-container">
@@ -14,6 +18,7 @@ export function AfishaCarousel({ days, currentIndex, onChange, groupInfo }) {
         className="carousel-arrow left"
         onClick={() => onChange(currentIndex - 1)}
         disabled={!prev}
+        aria-label="Предыдущий день"
       >
         ←
       </button>
@@ -33,14 +38,26 @@ export function AfishaCarousel({ days, currentIndex, onChange, groupInfo }) {
         )}
 
         <div className="afisha-card center">
+          {/* Логотип группы — рендерится либо картинка, либо текст LOGO */}
           <div className="logo-placeholder">
-            {logo ? <img src={logo} alt="Логотип" /> : 'LOGO'}
+            {logo ? (
+              <img
+                src={logo}
+                alt="Логотип группы"
+                onError={(e) => {
+                  console.error('Логотип не загрузился:', logo);
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+            ) : (
+              'LOGO'
+            )}
           </div>
 
           <div className="photos-row">
             <div className="photo-placeholder">
-              {current.photoLeft ? (
-                <img src={current.photoLeft} alt="Фото группы" />
+              {photoLeft ? (
+                <img src={photoLeft} alt="Фото группы 1" />
               ) : (
                 'Фото 1'
               )}
@@ -51,12 +68,11 @@ export function AfishaCarousel({ days, currentIndex, onChange, groupInfo }) {
               <p className="time">{current.time}</p>
               <p className="age-limit">{current.ageLimit}</p>
               <TrackList tracks={current.tracks} />
-              {/* Кнопка «Купить билет» убрана — она есть ниже под каруселью */}
             </div>
 
             <div className="photo-placeholder">
-              {current.photoRight ? (
-                <img src={current.photoRight} alt="Фото группы" />
+              {photoRight ? (
+                <img src={photoRight} alt="Фото группы 2" />
               ) : (
                 'Фото 2'
               )}
@@ -82,6 +98,7 @@ export function AfishaCarousel({ days, currentIndex, onChange, groupInfo }) {
         className="carousel-arrow right"
         onClick={() => onChange(currentIndex + 1)}
         disabled={!next}
+        aria-label="Следующий день"
       >
         →
       </button>
