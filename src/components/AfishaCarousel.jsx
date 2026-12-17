@@ -6,11 +6,8 @@ export function AfishaCarousel({ days, currentIndex, onChange, groupInfo }) {
   const current = days[currentIndex];
   const next = days[currentIndex + 1];
 
-  // Логотип: сначала индивидуальный для дня, потом общий из настроек группы
   const logo = current?.logo || groupInfo?.logo;
-
   const photoLeft = current?.photoLeft || groupInfo?.photoLeft;
-  const photoRight = current?.photoRight || groupInfo?.photoRight;
 
   return (
     <div className="carousel-container">
@@ -38,7 +35,7 @@ export function AfishaCarousel({ days, currentIndex, onChange, groupInfo }) {
         )}
 
         <div className="afisha-card center">
-          {/* Логотип группы — рендерится либо картинка, либо текст LOGO */}
+          {/* Логотип */}
           <div className="logo-placeholder">
             {logo ? (
               <img
@@ -54,12 +51,13 @@ export function AfishaCarousel({ days, currentIndex, onChange, groupInfo }) {
             )}
           </div>
 
-          <div className="photos-row">
+          {/* Две колонки: слева фото, справа текст */}
+          <div className="center-grid">
             <div className="photo-placeholder">
               {photoLeft ? (
-                <img src={photoLeft} alt="Фото группы 1" />
+                <img src={photoLeft} alt="Фото группы" />
               ) : (
-                'Фото 1'
+                'Фото'
               )}
             </div>
 
@@ -68,14 +66,6 @@ export function AfishaCarousel({ days, currentIndex, onChange, groupInfo }) {
               <p className="time">{current.time}</p>
               <p className="age-limit">{current.ageLimit}</p>
               <TrackList tracks={current.tracks} />
-            </div>
-
-            <div className="photo-placeholder">
-              {photoRight ? (
-                <img src={photoRight} alt="Фото группы 2" />
-              ) : (
-                'Фото 2'
-              )}
             </div>
           </div>
         </div>
