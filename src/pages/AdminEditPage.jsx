@@ -176,7 +176,12 @@ export default function AdminEditPage() {
                 rows={6}
                 value={day.tracks.join('\n')}
                 onChange={(e) => updateTracks(dayIndex, e.target.value)}
-              />
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.stopPropagation(); // не даём форме/родителю перехватить
+                  }
+                }}
+                />
             </label>
 
             <label>
