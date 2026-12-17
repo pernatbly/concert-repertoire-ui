@@ -5,7 +5,7 @@
   gap: 12px;
   position: relative;
   margin: 24px 0;
-  min-height: 480px;
+  min-height: 540px;
 }
 
 .carousel-track {
@@ -19,111 +19,140 @@
 
 .afisha-card {
   transition: opacity 0.4s ease, transform 0.4s ease;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
+  border-radius: 18px;
 }
 
 .afisha-card.side {
-  transform: scale(0.85);
+  transform: scale(0.82);
+  opacity: 0.35;
   pointer-events: none;
-  flex: 0 0 160px;
-  height: 320px;
+  flex: 0 0 180px;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #1a1a22;
+  border: 1px solid #2a2a36;
+  overflow: hidden;
+}
+
+.side-photo {
+  width: 140px;
+  height: 240px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #262633;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--muted);
-  font-size: 13px;
+  color: #9a9aad;
+  font-size: 12px;
   text-align: center;
+}
+
+.side-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.side-date {
+  color: #9a9aad;
+  font-size: 12px;
 }
 
 .afisha-card.center {
   transform: scale(1);
   z-index: 2;
   flex: 1 1 auto;
-  max-width: 720px;
+  max-width: 860px;
+  padding: 32px;
   background: linear-gradient(160deg, #1f1f2b, #15151d);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid #34344a;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
 }
 
 .logo-placeholder {
   text-align: center;
   font-weight: 800;
   letter-spacing: 2px;
-  color: var(--accent);
-  margin-bottom: 12px;
-  font-size: 18px;
+  color: #ff4d6d;
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+
+.logo-placeholder img {
+  max-height: 70px;
+  max-width: 220px;
+  object-fit: contain;
 }
 
 .photos-row {
   display: grid;
   grid-template-columns: 1fr 2fr 1fr;
-  gap: 12px;
+  gap: 16px;
   align-items: center;
 }
 
+/* Убираем «прямоугольники» — делаем мягкие плашки без рамок */
 .photo-placeholder {
-  background: #262633;
-  border: 1px dashed var(--border);
-  border-radius: 10px;
-  height: 180px;
+  background: transparent;      /* было #262633 */
+  border: none;                  /* убрали dashed */
+  border-radius: 12px;
+  height: 260px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--muted);
+  color: #9a9aad;
   font-size: 12px;
   text-align: center;
-  padding: 8px;
+  overflow: hidden;
+}
+
+.photo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
 }
 
 .center-info {
   text-align: center;
 }
 
-.center-info h2 {
-  font-size: 22px;
+.center-info .date {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 6px;
 }
 
 .center-info .time {
-  color: var(--accent-2);
-  font-weight: 600;
+  color: #7c5cff;
+  font-weight: 700;
+  font-size: 20px;
   margin: 4px 0;
 }
 
 .center-info .age-limit {
   display: inline-block;
-  background: var(--accent);
+  background: #ff4d6d;
   color: #fff;
-  padding: 2px 10px;
-  border-radius: 10px;
-  font-size: 12px;
-  margin-bottom: 8px;
-}
-
-.buy-btn {
-  margin-top: 12px;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  padding: 10px 24px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.buy-btn:hover {
-  opacity: 0.9;
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  margin-bottom: 10px;
 }
 
 .carousel-arrow {
-  background: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--border);
-  width: 40px;
-  height: 40px;
+  background: #1a1a22;
+  color: #f2f2f7;
+  border: 1px solid #2a2a36;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  font-size: 18px;
+  font-size: 20px;
   flex-shrink: 0;
 }
 
@@ -132,7 +161,7 @@
   cursor: not-allowed;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .afisha-card.side {
     display: none;
   }
@@ -140,23 +169,6 @@
     grid-template-columns: 1fr;
   }
   .photo-placeholder {
-    height: 120px;
+    height: 180px;
   }
-  .logo-placeholder img,
-  .photo-placeholder img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    border-radius: 8px;
-  }
-
-  .logo-placeholder img {
-    max-height: 60px;
-  }
-
-  .photo-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
 }
