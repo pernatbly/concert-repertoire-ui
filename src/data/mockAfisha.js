@@ -1,18 +1,14 @@
 const pad = (n) => String(n).padStart(2, '0');
-
 const toISO = (date) =>
   `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
-export const GROUP_INFO_STORAGE_KEY = 'concert_group_info';
 export const AFISHA_STORAGE_KEY = 'concert_afisha_data';
+export const GROUP_INFO_STORAGE_KEY = 'concert_group_info';
 
 const DEFAULT_GROUP_INFO = {
   logo: '',
-  photoLeft: '',
-  photoRight: '',
-  gallery: ['', '', ''],
   description:
-    'Музыкальный коллектив, исполняющий авторские композиции в жанре инди-рок. В репертуаре — как проверенные хиты, так и новые экспериментальные треки.',
+    'Музыкальный коллектив, исполняющий авторские композиции в жанре инди-рок. Живой звук, свет и атмосфера настоящего рок-клуба.',
   links: [
     { label: 'VK', url: '#' },
     { label: 'Telegram', url: '#' },
@@ -24,19 +20,11 @@ const DEFAULT_GROUP_INFO = {
 export function loadGroupInfo() {
   try {
     const raw = localStorage.getItem(GROUP_INFO_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      return { ...DEFAULT_GROUP_INFO, ...parsed };
-    }
+    if (raw) return { ...DEFAULT_GROUP_INFO, ...JSON.parse(raw) };
   } catch {
     // ignore
   }
   return { ...DEFAULT_GROUP_INFO };
-}
-
-export function saveGroupInfo(info) {
-  localStorage.setItem(GROUP_INFO_STORAGE_KEY, JSON.stringify(info));
-  window.dispatchEvent(new Event('group-info-updated'));
 }
 
 export function generateWeekAfisha(startDate = new Date()) {
@@ -51,6 +39,16 @@ export function generateWeekAfisha(startDate = new Date()) {
     'Последний поезд',
     'Эхо',
     'Небо в алмазах',
+  ];
+
+  const bands = [
+    'Группа 1',
+    'Группа 2',
+    'Группа 3',
+    'Группа 4',
+    'Группа 5',
+    'Группа 6',
+    'Группа 7',
   ];
 
   const days = [];
@@ -73,10 +71,12 @@ export function generateWeekAfisha(startDate = new Date()) {
       time: times[i % times.length],
       ageLimit: ages[i % ages.length],
       tracks,
-      // Фото и логотип для конкретного дня (если пусто — используется общий из groupInfo)
-      logo: '',
+      bandName: bands[i % bands.length],
+      // Фото по бокам для центральной карточки (рок-клуб, концерт)
       photoLeft: '',
       photoRight: '',
+      // Фото для нижней части (галерея этого дня)
+      gallery: ['', '', ''],
     });
   }
   return days;
