@@ -2,7 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AfishaCarousel } from '../components/AfishaCarousel.jsx';
 import GroupInfo from '../components/GroupInfo.jsx';
-import { generateWeekAfisha, AFISHA_STORAGE_KEY } from '../data/mockAfisha.js';
+import {
+  generateWeekAfisha,
+  AFISHA_STORAGE_KEY,
+  loadGroupInfo,
+} from '../data/mockAfisha.js';
 import { getServerUrl, setServerUrl } from '../services/api.js';
 import './HomePage.css';
 
@@ -21,18 +25,23 @@ function loadAfisha() {
 
 export default function HomePage() {
   const [days, setDays] = useState(loadAfisha);
+  const [groupInfo, setGroupInfo] = useState(loadGroupInfo);
   const [index, setIndex] = useState(0);
   const [serverInput, setServerInput] = useState(getServerUrl);
   const navigate = useNavigate();
 
-  // Синхронизация с localStorage при изменении (например, после редактирования)
   useEffect(() => {
-    const handler = () => setDays(loadAfisha());
+    const handler = () => {
+      setDays(loadAfisha());
+      setGroupInfo(loadGroupInfo());
+    };
     window.addEventListener('storage', handler);
     window.addEventListener('afisha-updated', handler);
+    window.addEventListener('group-info-updated', handler);
     return () => {
       window.removeEventListener('storage', handler);
       window.removeEventListener('afisha-updated', handler);
+      window.removeEventListener('group-info-updated', handler);
     };
   }, []);
 
@@ -61,7 +70,12 @@ export default function HomePage() {
         <p className="hint">Сохраняется в localStorage и используется для запросов к API.</p>
       </div>
 
-      <AfishaCarousel days={days} currentIndex={index} onChange={setIndex} />
+      <AfishaCarousel
+        days={days}
+        currentIndex={index}
+        onChange={setIndex}
+        groupInfo={groupInfo}
+      />
 
       <div className="buy-cta">
         <button className="buy-btn" onClick={() => navigate('/ticket')}>
@@ -69,7 +83,7 @@ export default function HomePage() {
         </button>
       </div>
 
-      <GroupInfo />
+      <GroupInfo groupInfo={groupInfo} />
     </div>
   );
 }
