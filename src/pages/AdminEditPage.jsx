@@ -1,5 +1,10 @@
 import { useState } from 'react';
-import { AFISHA_STORAGE_KEY, generateWeekAfisha } from '../data/mockAfisha.js';
+import {
+  AFISHA_STORAGE_KEY,
+  generateWeekAfisha,
+  GROUP_INFO_STORAGE_KEY,
+  loadGroupInfo,
+} from '../data/mockAfisha.js';
 import './AdminEditPage.css';
 
 function loadAfisha() {
@@ -17,6 +22,7 @@ function loadAfisha() {
 
 export default function AdminEditPage() {
   const [days, setDays] = useState(loadAfisha);
+  const [groupInfo, setGroupInfo] = useState(loadGroupInfo);
   const [saved, setSaved] = useState(false);
 
   const updateDay = (dayIndex, field, value) => {
@@ -34,16 +40,42 @@ export default function AdminEditPage() {
     updateDay(dayIndex, 'tracks', tracks);
   };
 
+  const updateGroup = (field, value) => {
+    setGroupInfo((prev) => ({ ...prev, [field]: value }));
+    setSaved(false);
+  };
+
+  const updateGallery = (idx, value) => {
+    setGroupInfo((prev) => {
+      const gallery = [...(prev.gallery || ['', '', ''])];
+      gallery[idx] = value;
+      return { ...prev, gallery };
+    });
+    setSaved(false);
+  };
+
+  const updateLink = (idx, field, value) => {
+    setGroupInfo((prev) => {
+      const links = [...(prev.links || [])];
+      links[idx] = { ...links[idx], [field]: value };
+      return { ...prev, links };
+    });
+    setSaved(false);
+  };
+
   const save = () => {
     localStorage.setItem(AFISHA_STORAGE_KEY, JSON.stringify(days));
+    localStorage.setItem(GROUP_INFO_STORAGE_KEY, JSON.stringify(groupInfo));
     window.dispatchEvent(new Event('afisha-updated'));
+    window.dispatchEvent(new Event('group-info-updated'));
     setSaved(true);
   };
 
   const reset = () => {
-    const fresh = generateWeekAfisha();
-    setDays(fresh);
-    localStorage.setItem(AFISHA_STORAGE_KEY, JSON.stringify(fresh));
+    const freshDays = generateWeekAfisha();
+    const freshGroup = loadGroupInfo();
+    setDays(freshDays);
+    localStorage.setItem(AFISHA_STORAGE_KEY, JSON.stringify(freshDays));
     window.dispatchEvent(new Event('afisha-updated'));
     setSaved(false);
   };
@@ -61,6 +93,108 @@ export default function AdminEditPage() {
         {saved && <span className="saved-badge">Сохранено ✓</span>}
       </div>
 
+      {/* Общие настройки группы */}
+      <h2 className="section-title">Общие настройки группы</h2>
+      <div className="group-card">
+        <label>
+          Логотип (URL)
+          <input
+            type="text"
+            value={groupInfo.logo || ''}
+            onChange={(e) => updateGroup('logo', e.target.value)}
+            placeholder="https://.../logo.png"
+          />
+        </label>
+        <label>
+          Фото слева от трек-листа (URL)
+          <input
+            type="text"
+            value={groupInfo.photoLeft || ''}
+            onChange={(e) => updateGroup('photoLeft', e.target.value)}
+            placeholder="https://.../photo1.jpg"
+          />
+        </label>
+        <label>
+          Фото справа от трек-листа (URL)
+          <input
+            type="text"
+            value={groupInfo.photoRight || ''}
+            onChange={(e) => updateGroup('photoRight', e.target.value)}
+            placeholder="https://.../photo2.jpg"
+          />
+        </label>
+
+        <label>
+          Фото в галерее 1 (URL)
+          <input
+            type="text"
+            value={groupInfo.gallery?.[0] || ''}
+            onChange={(e) => updateGallery(0, e.target.value)}
+          />
+        </label>
+        <label>
+          Фото в галерее 2 (URL)
+          <input
+            type="text"
+            value={groupInfo.gallery?.[1] || ''}
+            onChange={(e) => updateGallery(1, e.target.value)}
+          />
+        </label>
+        <label>
+          Фото в галерее 3 (URL)
+          <input
+            type="text"
+            value={groupInfo.gallery?.[2] || ''}
+            onChange={(e) => updateGallery(2, e.target.value)}
+          />
+        </label>
+
+        <label>
+          Описание группы
+          <textarea
+            rows={4}
+            value={groupInfo.description || ''}
+            onChange={(e) => updateGroup('description', e.target.value)}
+          />
+        </label>
+
+        <label>
+          Ссылка 1 — название
+          <input
+            type="text"
+            value={groupInfo.links?.[0]?.label || ''}
+            onChange={(e) => updateLink(0, 'label', e.target.value)}
+          />
+        </label>
+        <label>
+          Ссылка 1 — URL
+          <input
+            type="text"
+            value={groupInfo.links?.[0]?.url || ''}
+            onChange={(e) => updateLink(0, 'url', e.target.value)}
+          />
+        </label>
+
+        <label>
+          Ссылка 2 — название
+          <input
+            type="text"
+            value={groupInfo.links?.[1]?.label || ''}
+            onChange={(e) => updateLink(1, 'label', e.target.value)}
+          />
+        </label>
+        <label>
+          Ссылка 2 — URL
+          <input
+            type="text"
+            value={groupInfo.links?.[1]?.url || ''}
+            onChange={(e) => updateLink(1, 'url', e.target.value)}
+          />
+        </label>
+      </div>
+
+      {/* Афиши по дням */}
+      <h2 className="section-title">Афиши по дням</h2>
       <div className="days-grid">
         {days.map((day, dayIndex) => (
           <div key={day.id} className="day-card">
@@ -90,6 +224,33 @@ export default function AdminEditPage() {
                 rows={6}
                 value={day.tracks.join('\n')}
                 onChange={(e) => updateTracks(dayIndex, e.target.value)}
+              />
+            </label>
+
+            <label>
+              Логотип на этот день (URL, необязательно)
+              <input
+                type="text"
+                value={day.logo || ''}
+                onChange={(e) => updateDay(dayIndex, 'logo', e.target.value)}
+              />
+            </label>
+
+            <label>
+              Фото слева на этот день (URL, необязательно)
+              <input
+                type="text"
+                value={day.photoLeft || ''}
+                onChange={(e) => updateDay(dayIndex, 'photoLeft', e.target.value)}
+              />
+            </label>
+
+            <label>
+              Фото справа на этот день (URL, необязательно)
+              <input
+                type="text"
+                value={day.photoRight || ''}
+                onChange={(e) => updateDay(dayIndex, 'photoRight', e.target.value)}
               />
             </label>
           </div>
