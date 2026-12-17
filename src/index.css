@@ -18,7 +18,7 @@ body {
   color: var(--text);
   background:
     linear-gradient(rgba(15, 15, 20, 0.55), rgba(15, 15, 20, 0.55)),
-    url('./assets/bg.jpg') center / cover fixed no-repeat;
+   url('/concert-repertoire-ui/bg.jpg') center / cover fixed no-repeat;
   min-height: 100vh;
 }
 
