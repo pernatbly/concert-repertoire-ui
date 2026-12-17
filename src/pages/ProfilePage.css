@@ -22,11 +22,40 @@
   margin: 0 0 12px;
 }
 
-.muted {
-  color: var(--muted);
+.server-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.server-form input {
+  background: #12121a;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+  min-width: 240px;
+}
+
+.server-form button {
+  background: var(--accent-2);
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
   font-size: 13px;
 }
 
-.mono {
-  font-family: monospace;
+.saved-badge {
+  color: #4ade80;
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
 }
