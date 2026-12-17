@@ -1,17 +1,19 @@
-// src/components/AfishaCarousel.jsx
-import { useState } from 'react';
 import TrackList from './TrackList.jsx';
 import './AfishaCarousel.css';
 
-export function AfishaCarousel({ days, currentIndex, onChange }) {
+export function AfishaCarousel({ days, currentIndex, onChange, groupInfo }) {
   const prev = days[currentIndex - 1];
   const current = days[currentIndex];
   const next = days[currentIndex + 1];
 
+  const logo = current?.logo || groupInfo?.logo;
+  const photoLeft = current?.photoLeft || groupInfo?.photoLeft;
+  const photoRight = current?.photoRight || groupInfo?.photoRight;
+
   return (
     <div className="carousel-container">
-      <button 
-        className="carousel-arrow left" 
+      <button
+        className="carousel-arrow left"
         onClick={() => onChange(currentIndex - 1)}
         disabled={!prev}
       >
@@ -27,13 +29,15 @@ export function AfishaCarousel({ days, currentIndex, onChange }) {
 
         <div className="afisha-card center">
           {/* Логотип группы */}
-          <div className="logo-placeholder">LOGO</div>
+          <div className="logo-placeholder">
+            {logo ? <img src={logo} alt="Логотип группы" /> : 'LOGO'}
+          </div>
 
-          {/* Два фото группы по бокам */}
           <div className="photos-row">
-            <div className="photo-placeholder">Фото 1</div>
+            <div className="photo-placeholder">
+              {photoLeft ? <img src={photoLeft} alt="Фото группы 1" /> : 'Фото 1'}
+            </div>
 
-            {/* Центральный блок: трек-лист, дата, время, возраст */}
             <div className="center-info">
               <h2>{current.date}</h2>
               <p className="time">{current.time}</p>
@@ -42,7 +46,9 @@ export function AfishaCarousel({ days, currentIndex, onChange }) {
               <button className="buy-btn">Купить билет</button>
             </div>
 
-            <div className="photo-placeholder">Фото 2</div>
+            <div className="photo-placeholder">
+              {photoRight ? <img src={photoRight} alt="Фото группы 2" /> : 'Фото 2'}
+            </div>
           </div>
         </div>
 
@@ -53,8 +59,8 @@ export function AfishaCarousel({ days, currentIndex, onChange }) {
         )}
       </div>
 
-      <button 
-        className="carousel-arrow right" 
+      <button
+        className="carousel-arrow right"
         onClick={() => onChange(currentIndex + 1)}
         disabled={!next}
       >
