@@ -5,7 +5,7 @@
   gap: 12px;
   position: relative;
   margin: 24px 0;
-  min-height: 540px;
+  min-height: 600px;
 }
 
 .carousel-track {
@@ -27,7 +27,7 @@
   opacity: 0.35;
   pointer-events: none;
   flex: 0 0 180px;
-  height: 380px;
+  height: 420px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -40,7 +40,7 @@
 
 .side-photo {
   width: 140px;
-  height: 240px;
+  height: 280px;
   border-radius: 10px;
   overflow: hidden;
   background: #262633;
@@ -67,46 +67,48 @@
   transform: scale(1);
   z-index: 2;
   flex: 1 1 auto;
-  max-width: 860px;
-  padding: 32px;
+  max-width: 980px;
+  padding: 40px 36px;
   background: linear-gradient(160deg, #1f1f2b, #15151d);
   border: 1px solid #34344a;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
 }
 
+/* Логотип — крупный */
 .logo-placeholder {
   text-align: center;
   font-weight: 800;
   letter-spacing: 2px;
   color: #ff4d6d;
-  margin-bottom: 16px;
-  font-size: 22px;
+  margin-bottom: 24px;
+  font-size: 32px;
 }
 
 .logo-placeholder img {
-  max-height: 70px;
-  max-width: 220px;
+  max-height: 140px;   /* было 70px */
+  max-width: 420px;    /* было 220px */
   object-fit: contain;
 }
 
-.photos-row {
+/* Две колонки: слева фото, справа текст */
+.center-grid {
   display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
-  gap: 16px;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
   align-items: center;
 }
 
-/* Убираем «прямоугольники» — делаем мягкие плашки без рамок */
+/* Фото без прямоугольной рамки */
 .photo-placeholder {
-  background: transparent;      /* было #262633 */
-  border: none;                  /* убрали dashed */
+  background: transparent;
+  border: none;
   border-radius: 12px;
-  height: 260px;
+  height: 320px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #9a9aad;
-  font-size: 12px;
+  font-size: 13px;
   text-align: center;
   overflow: hidden;
 }
@@ -119,19 +121,19 @@
 }
 
 .center-info {
-  text-align: center;
+  text-align: left;
 }
 
 .center-info .date {
-  font-size: 28px;
+  font-size: 34px;      /* было 28px */
   font-weight: 800;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .center-info .time {
   color: #7c5cff;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 24px;      /* было 20px */
   margin: 4px 0;
 }
 
@@ -139,10 +141,10 @@
   display: inline-block;
   background: #ff4d6d;
   color: #fff;
-  padding: 3px 12px;
+  padding: 4px 14px;
   border-radius: 12px;
-  font-size: 14px;
-  margin-bottom: 10px;
+  font-size: 16px;      /* было 14px */
+  margin-bottom: 12px;
 }
 
 .carousel-arrow {
@@ -165,10 +167,23 @@
   .afisha-card.side {
     display: none;
   }
-  .photos-row {
+  .center-grid {
     grid-template-columns: 1fr;
   }
   .photo-placeholder {
-    height: 180px;
+    height: 220px;
+  }
+  .logo-placeholder img {
+    max-height: 90px;
+    max-width: 260px;
+  }
+  .logo-placeholder {
+    font-size: 24px;
+  }
+  .center-info .date {
+    font-size: 26px;
+  }
+  .center-info .time {
+    font-size: 18px;
   }
 }
