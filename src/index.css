@@ -15,8 +15,12 @@
 body {
   margin: 0;
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background: var(--bg);
   color: var(--text);
+  /* Тёмная подложка поверх картинки, чтобы текст оставался читаемым */
+  background:
+    linear-gradient(rgba(15, 15, 20, 0.85), rgba(15, 15, 20, 0.85)),
+    url('/concert-repertoire-ui/bg.jpg') center / cover fixed no-repeat;
+  min-height: 100vh;
 }
 
 a {
