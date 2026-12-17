@@ -7,7 +7,7 @@ export default function GroupInfo({ groupInfo, day }) {
 
   return (
     <section className="bottom-section">
-      <h3 className="bottom-title">Фото группы — {dayTitle}</h3>
+      <h3 className="bottom-title">Фото площадки — {dayTitle}</h3>
       <div className="group-photos">
         {gallery.map((src, i) => (
           <div key={i} className="photo-placeholder large">
@@ -31,7 +31,7 @@ export default function GroupInfo({ groupInfo, day }) {
         </div>
 
         <div className="description">
-          <h3>О группе</h3>
+          <h3>О площадке</h3>
           <p>{description}</p>
         </div>
       </div>
