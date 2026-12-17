@@ -47,15 +47,6 @@ export default function AdminEditPage() {
     setSaved(false);
   };
 
-  const updateGallery = (idx, value) => {
-    setGroupInfo((prev) => {
-      const gallery = [...(prev.gallery || ['', '', ''])];
-      gallery[idx] = value;
-      return { ...prev, gallery };
-    });
-    setSaved(false);
-  };
-
   const updateLink = (idx, field, value) => {
     setGroupInfo((prev) => {
       const links = [...(prev.links || [])];
@@ -107,8 +98,10 @@ export default function AdminEditPage() {
             type="text"
             value={groupInfo.logo || ''}
             onChange={(e) => updateGroup('logo', e.target.value)}
+            placeholder="https://.../logo.png"
           />
         </label>
+
         <label>
           Описание площадки
           <textarea
@@ -117,7 +110,40 @@ export default function AdminEditPage() {
             onChange={(e) => updateGroup('description', e.target.value)}
           />
         </label>
-        {/* ...ссылки и галерея как раньше... */}
+
+        <label>
+          Ссылка 1 — название
+          <input
+            type="text"
+            value={groupInfo.links?.[0]?.label || ''}
+            onChange={(e) => updateLink(0, 'label', e.target.value)}
+          />
+        </label>
+        <label>
+          Ссылка 1 — URL
+          <input
+            type="text"
+            value={groupInfo.links?.[0]?.url || ''}
+            onChange={(e) => updateLink(0, 'url', e.target.value)}
+          />
+        </label>
+
+        <label>
+          Ссылка 2 — название
+          <input
+            type="text"
+            value={groupInfo.links?.[1]?.label || ''}
+            onChange={(e) => updateLink(1, 'label', e.target.value)}
+          />
+        </label>
+        <label>
+          Ссылка 2 — URL
+          <input
+            type="text"
+            value={groupInfo.links?.[1]?.url || ''}
+            onChange={(e) => updateLink(1, 'url', e.target.value)}
+          />
+        </label>
       </div>
 
       <h2 className="section-title">Афиши по дням</h2>
@@ -125,6 +151,7 @@ export default function AdminEditPage() {
         {days.map((day, dayIndex) => (
           <div key={day.id} className="day-card">
             <h2>{day.date}</h2>
+
             <label>
               Время
               <input
@@ -133,6 +160,7 @@ export default function AdminEditPage() {
                 onChange={(e) => updateDay(dayIndex, 'time', e.target.value)}
               />
             </label>
+
             <label>
               Возрастное ограничение
               <input
@@ -141,36 +169,35 @@ export default function AdminEditPage() {
                 onChange={(e) => updateDay(dayIndex, 'ageLimit', e.target.value)}
               />
             </label>
+
             <label>
-              Трек-лист (по одному на строку)
+              Трек-лист (по одному треку на строку)
               <textarea
                 rows={6}
                 value={day.tracks.join('\n')}
                 onChange={(e) => updateTracks(dayIndex, e.target.value)}
               />
             </label>
+
             <label>
               Фото слева (URL)
               <input
                 type="text"
                 value={day.photoLeft || ''}
                 onChange={(e) => updateDay(dayIndex, 'photoLeft', e.target.value)}
+                placeholder="https://.../photo.jpg"
               />
             </label>
-            {[0, 1, 2].map((g) => (
-              <label key={g}>
-                Галерея {g + 1} (URL)
-                <input
-                  type="text"
-                  value={day.gallery?.[g] || ''}
-                  onChange={(e) => {
-                    const gallery = [...(day.gallery || ['', '', ''])];
-                    gallery[g] = e.target.value;
-                    updateDay(dayIndex, 'gallery', gallery);
-                  }}
-                />
-              </label>
-            ))}
+
+            <label>
+              Логотип на этот день (URL, необязательно)
+              <input
+                type="text"
+                value={day.logo || ''}
+                onChange={(e) => updateDay(dayIndex, 'logo', e.target.value)}
+                placeholder="Оставьте пустым — будет общий логотип"
+              />
+            </label>
           </div>
         ))}
       </div>
