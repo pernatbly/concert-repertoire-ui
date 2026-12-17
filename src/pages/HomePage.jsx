@@ -7,7 +7,6 @@ import {
   AFISHA_STORAGE_KEY,
   loadGroupInfo,
 } from '../data/mockAfisha.js';
-import { getServerUrl, setServerUrl } from '../services/api.js';
 import './HomePage.css';
 
 function loadAfisha() {
@@ -27,7 +26,6 @@ export default function HomePage() {
   const [days, setDays] = useState(loadAfisha);
   const [groupInfo, setGroupInfo] = useState(loadGroupInfo);
   const [index, setIndex] = useState(0);
-  const [serverInput, setServerInput] = useState(getServerUrl);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -47,29 +45,8 @@ export default function HomePage() {
 
   const current = useMemo(() => days[index], [days, index]);
 
-  const handleServerSave = (e) => {
-    e.preventDefault();
-    setServerUrl(serverInput.trim());
-  };
-
   return (
     <div className="home">
-      <div className="server-config">
-        <form onSubmit={handleServerSave}>
-          <label>
-            Адрес сервера:
-            <input
-              type="text"
-              value={serverInput}
-              onChange={(e) => setServerInput(e.target.value)}
-              placeholder="http://localhost:8080"
-            />
-          </label>
-          <button type="submit">Сохранить</button>
-        </form>
-        <p className="hint">Сохраняется в localStorage и используется для запросов к API.</p>
-      </div>
-
       <AfishaCarousel
         days={days}
         currentIndex={index}
@@ -83,7 +60,7 @@ export default function HomePage() {
         </button>
       </div>
 
-      <GroupInfo groupInfo={groupInfo} />
+      <GroupInfo groupInfo={groupInfo} day={current} />
     </div>
   );
 }
