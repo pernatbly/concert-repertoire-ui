@@ -20,4 +20,7 @@ cd concert-repertoire-ui
 npm install
 npm run dev
 ```
-## Открыть: http://localhost:5173
+## Открыть: 
+```bash
+http://localhost:5173
+```
