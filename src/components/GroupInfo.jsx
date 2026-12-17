@@ -1,14 +1,17 @@
 import './GroupInfo.css';
 
-export default function GroupInfo({ groupInfo }) {
-  const { gallery = [], links = [], description = '' } = groupInfo || {};
+export default function GroupInfo({ groupInfo, day }) {
+  const { links = [], description = '' } = groupInfo || {};
+  const gallery = day?.gallery || ['', '', ''];
+  const dayTitle = day?.bandName || 'Группа';
 
   return (
     <section className="bottom-section">
+      <h3 className="bottom-title">Фото группы — {dayTitle}</h3>
       <div className="group-photos">
         {gallery.map((src, i) => (
           <div key={i} className="photo-placeholder large">
-            {src ? <img src={src} alt={`Фото группы ${i + 1}`} /> : `Фото группы ${i + 1}`}
+            {src ? <img src={src} alt={`${dayTitle} ${i + 1}`} /> : `Фото ${i + 1}`}
           </div>
         ))}
       </div>
